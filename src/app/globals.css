@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Overpass Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Overpass Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #0c1a30;
+  --color-navy: #142d5f;
+  --color-panel: #10244c;
+  --color-slate: #4a5a73;
+  --color-line: #d5dde8;
+  --color-ballast: #eef2f7;
+  --color-stop: #c8202f;
+  --color-hold: #f5b301;
+  --color-go: #0a7d52;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-lg/7 text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-hold);
+    outline-offset: 3px;
+  }
+}
+
+@media print {
+  header nav,
+  .no-print {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Local development at http://sajjadkhan.test
+set -euo pipefail
+cd "$(dirname "$0")"
+export UID
+GID="$(id -g)" && export GID
+
+case "${1:-}" in
+  up)
+    grep -qE '^[^#]*[[:space:]]sajjadkhan\.test([[:space:]]|$)' /etc/hosts ||
+      echo '127.0.0.1 sajjadkhan.test' | sudo tee -a /etc/hosts >/dev/null
+    docker compose up -d
+    port="${SITE_PORT:-80}"
+    if [ "$port" = 80 ]; then echo 'Open http://sajjadkhan.test'; else echo "Open http://sajjadkhan.test:$port"; fi
+    ;;
+  down) docker compose down ;;
+  logs) docker compose logs -f web ;;
+  build) docker compose run --rm web sh -c "yarn install --frozen-lockfile && yarn build" ;;
+  *) echo 'Usage: ./site up|down|logs|build' >&2; exit 2 ;;
+esac
