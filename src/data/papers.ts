@@ -307,7 +307,7 @@ export const papers: Paper[] = [
       'Agents that share state overwrite each other. S-Bus works out what each agent read from its HTTP traffic, then rejects stale writes, with no change to the agent’s SDK.',
     points: [
       'Introduces the DeliveryLog, a server-side log for each agent that reconstructs its read set from observed HTTP traffic. This makes optimistic concurrency control possible over shared LLM state.',
-      'Verified in three tiers: TLAPS with 687 obligations and one retained foundational typing axiom, TLC over 20.7 million distinct states with zero violations, and Dafny with 9 lemmas and 0 errors.',
+      'Verified in three tiers: TLAPS with 687 obligations and one retained TLA+ function-theory axiom, TLC over 20.8 million distinct states with zero violations, and Dafny with 9 lemmas and 0 errors.',
       'Matches PostgreSQL 17 SERIALIZABLE and Redis 7 WATCH/MULTI on safety: zero Type-I corruptions across 884,110 commit attempts, including 427,308 under active shared-shard contention.',
       'Tested with GPT-4o-mini, Haiku 4.5 and Gemini 2.5 Flash. The system is about 6,500 lines of safe Rust.',
       'The limits are measured too. The guarantee covers only reads that travel over HTTP, and within a single step those are 26.1% of all reads. S-Bus fits agents that each own their part of the state, and it is the wrong tool when they all write to one place.',
