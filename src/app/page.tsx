@@ -165,7 +165,7 @@ export default function Home() {
             </p>
             <p>
               Before research I spent about eight years building backend systems, including two and a half
-              years leading a team in London.
+              years leading a team for a London company.
             </p>
             <p>
               I follow agentic AI closely. I read the new papers, books and news, and I try out new agent

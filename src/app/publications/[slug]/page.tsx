@@ -88,7 +88,7 @@ export default async function PaperPage({ params }: Props) {
         </h1>
         <p className="mt-5 text-slate">
           Sajjad Khan. {paper.statusText}
-          {paper.status === 'published' ? ' in ' : paper.status === 'review' ? ' at ' : ' on '}
+          {paper.status === 'published' ? ' in ' : paper.status === 'review' ? '. Preprint on ' : ' on '}
           {paper.venue}.
         </p>
         <p className="mt-6 mb-7 max-w-3xl text-xl/8">{paper.finding}</p>

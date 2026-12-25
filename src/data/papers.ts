@@ -50,7 +50,7 @@ export const papers: Paper[] = [
     date: '2026/10/05',
     arxiv: '2607.14166',
     finding:
-      'Five of the six agent frameworks tested can pause for a human’s approval. In all five, other tool calls in the same step still run during the pause. SoundGate, a verified Rust gate, holds them until the human decides.',
+      'Five of the six agent frameworks tested can pause for a human’s approval. In all five, other tool calls in the same step still run during the pause. SoundGate, a Rust gate with a machine-checked model, holds them until the human decides.',
     points: [
       'Tests whether approval, cancellation and timeout actually bind in six production agent frameworks. Every framework that ships a pre-execution approval gate runs sibling effects during the human’s pause. In 1,000 randomized LangGraph workflows, all 577 effects in the same step as the gate leaked.',
       'In live LangGraph runs with four models, 215 of 1,200 runs leak without the gate and 0 of 1,200 leak with it. LlamaIndex Workflows and LangGraph.js leak too, in 121 and 143 of 300 runs. Under prompt injection, all 121 runs in which the model took the bait leaked without the gate, and 0 of 400 leaked with it.',

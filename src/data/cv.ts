@@ -7,7 +7,7 @@ export const experience: Entry[] = [
     dates: 'Oct 2024 – present',
     points: [
       'Five sole-authored papers and their five replication artifacts come from this period. Full-time since February 2026.',
-      'Designed, implemented and verified S-Bus, SoundGate and Remit in Rust, with proofs in TLA+/TLAPS, Dafny and Verus.',
+      'Designed and implemented S-Bus, SoundGate and Remit in Rust, each with a model checked or proved in TLA+/TLAPS, Dafny or Verus.',
       'Ran S-Bus as a three-node Raft deployment with zero corruptions across injected leader failovers.',
     ],
   },
