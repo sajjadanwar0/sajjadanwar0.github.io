@@ -28,7 +28,7 @@ const person = {
   image: `${site.url}${site.photo}`,
   email: `mailto:${site.email}`,
   jobTitle: 'Independent Researcher',
-  knowsAbout: ['Agentic AI', 'Runtime systems', 'Software reliability', 'Formal verification'],
+  knowsAbout: ['Agentic AI', 'Multi-Agent Systems', 'Runtime Verification', 'Software Reliability', 'Formal Methods'],
   sameAs: profiles.map((profile) => profile.href),
 }
 

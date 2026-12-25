@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { Logo } from '@/components/Logo'
 import { navigation, site } from '@/data/site'
 
 export function Header() {
@@ -14,10 +15,7 @@ export function Header() {
     <header>
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
         <Link href="/" className="flex items-center gap-3 text-xl font-bold tracking-tight">
-          <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8">
-            <circle className="fill-go" cx="16" cy="16" r="15" />
-            <path className="fill-none stroke-white" strokeWidth="3.5" d="m9 16.5 5 5 9.5-10.5" />
-          </svg>
+          <Logo className="size-10" />
           {site.name}
         </Link>
         <nav aria-label="Main">
