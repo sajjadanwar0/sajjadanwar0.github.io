@@ -2,12 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
 
+import { ArticleRow } from '@/components/ArticleRow'
+import { CopyText } from '@/components/CopyText'
 import { GateDemo } from '@/components/GateDemo'
 import { PaperRow } from '@/components/PaperRow'
-import { TextLink } from '@/components/TextLink'
-import { countsAsOf, independentCitations, papers, totalCitations } from '@/data/papers'
+import { LinkRow, linkStyle, TextLink } from '@/components/TextLink'
+import { articles } from '@/data/articles'
 import { news } from '@/data/news'
+import { countsAsOf, independentCitations, papers, totalCitations } from '@/data/papers'
 import { site } from '@/data/site'
+import { software } from '@/data/software'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -75,27 +79,45 @@ export default function Home() {
         <p className="border-t border-line pt-7">
           <Link
             href="/publications/"
-            className="font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-4 hover:decoration-navy"
+            className={linkStyle}
           >
             See all {papers.length} papers
           </Link>
         </p>
       </section>
 
-      <section aria-labelledby="news" className="grid gap-x-14 gap-y-5 pt-20 lg:grid-cols-2">
-        <h2 id="news" className="text-3xl font-extrabold tracking-tight">
-          News
+      <section aria-labelledby="software" className="pt-24">
+        <h2 id="software" className="pb-8 text-3xl font-extrabold tracking-tight">
+          Software you can install
         </h2>
-        <dl className="max-w-2xl space-y-5">
-          {news.map((item) => (
-            <div key={item.text}>
-              <dt className="text-base text-slate">{item.date}</dt>
-              <dd>
-                {item.text} <TextLink href={item.link.href}>{item.link.label}</TextLink>
-              </dd>
-            </div>
+        <div className="grid gap-x-14 lg:grid-cols-2">
+          {software
+            .filter((item) => item.install)
+            .map((item) => (
+              <div key={item.name} className="space-y-4 border-t border-line py-8">
+                <h3 className="text-xl font-bold">{item.name}</h3>
+                <p>{item.what}</p>
+                <CopyText text={item.install!} name={`install command for ${item.name}`} />
+                <LinkRow links={item.links} of={item.name} />
+              </div>
+            ))}
+        </div>
+        <p className="border-t border-line pt-7">
+          <Link href="/software/" className={linkStyle}>
+            Run the example and see the leak yourself
+          </Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="articles" className="pt-24">
+        <h2 id="articles" className="pb-8 text-3xl font-extrabold tracking-tight">
+          Articles
+        </h2>
+        <div className="grid gap-x-10 lg:grid-cols-3">
+          {articles.slice(0, 3).map((article) => (
+            <ArticleRow key={article.slug} article={article} />
           ))}
-        </dl>
+        </div>
       </section>
 
       <section aria-labelledby="cited" className="pt-24">
@@ -125,31 +147,49 @@ export default function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="about" className="grid gap-x-14 gap-y-5 pt-20 lg:grid-cols-2">
-        <h2 id="about" className="text-3xl font-extrabold tracking-tight">
-          How I work
-        </h2>
-        <div className="max-w-2xl space-y-5">
-          <p>
-            Most of my papers combine the same steps. I measure how real agent frameworks or databases
-            behave, build a working system in Rust, and test it under concurrency and failure. I then
-            back it with a proof of its model in TLA+ or Verus. I also report where the guarantee stops
-            holding. Every artifact is public, so anyone can check a result.
-          </p>
-          <p>
-            My interests are agent runtimes, durable execution, reliability under crashes and
-            concurrency, human oversight and runtime monitoring. Formal methods support all of them.
-          </p>
-          <p>
-            Before research I spent about eight years building backend systems, including two and a half
-            years leading a team in London.
-          </p>
-          <p>
-            I follow agentic AI closely. I read the new papers, books and news, and I try out new agent
-            tools myself.
-          </p>
-        </div>
-      </section>
+      <div className="grid gap-x-14 gap-y-16 pt-24 lg:grid-cols-2">
+        <section aria-labelledby="about" className="space-y-6">
+          <h2 id="about" className="text-3xl font-extrabold tracking-tight">
+            How I work
+          </h2>
+          <div className="max-w-2xl space-y-5">
+            <p>
+              Most of my papers combine the same steps. I measure how real agent frameworks or databases
+              behave, build a working system in Rust, and test it under concurrency and failure. I then
+              back it with a proof of its model in TLA+ or Verus. I also report where the guarantee stops
+              holding. Every artifact is public, so anyone can check a result.
+            </p>
+            <p>
+              My interests are agent runtimes, durable execution, reliability under crashes and
+              concurrency, human oversight and runtime monitoring. Formal methods support all of them.
+            </p>
+            <p>
+              Before research I spent about eight years building backend systems, including two and a half
+              years leading a team in London.
+            </p>
+            <p>
+              I follow agentic AI closely. I read the new papers, books and news, and I try out new agent
+              tools myself.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="news" className="space-y-6">
+          <h2 id="news" className="text-3xl font-extrabold tracking-tight">
+            News
+          </h2>
+          <dl className="max-w-2xl space-y-5">
+            {news.map((item) => (
+              <div key={item.text}>
+                <dt className="text-base text-slate">{item.date}</dt>
+                <dd>
+                  {item.text} <TextLink href={item.link.href}>{item.link.label}</TextLink>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </>
   )
 }

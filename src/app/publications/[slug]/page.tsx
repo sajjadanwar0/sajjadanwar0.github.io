@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CopyText } from '@/components/CopyText'
-import { LinkRow, TextLink } from '@/components/TextLink'
+import { LinkRow, linkStyle, TextLink } from '@/components/TextLink'
+import { GateDiagram } from '@/components/GateDiagram'
 import { PaperFigure } from '@/components/PaperFigure'
+import { abstracts } from '@/data/abstracts'
+import { articles } from '@/data/articles'
 import { cardPath, countsAsOf, papers, pdfPath, withPdf } from '@/data/papers'
 import { site } from '@/data/site'
 
@@ -58,10 +62,26 @@ export default async function PaperPage({ params }: Props) {
 
   const section = 'grid gap-x-10 gap-y-5 border-t border-line py-10 grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)]'
   const heading = 'text-2xl/8 font-bold tracking-tight'
+  const article = articles.find((item) => item.paper === paper.slug)
   const independent = paper.citations - paper.selfCitations
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ScholarlyArticle',
+            headline: paper.title,
+            abstract: abstracts[paper.slug].join(' '),
+            datePublished: paper.date.replaceAll('/', '-'),
+            url: `${site.url}/publications/${paper.slug}/`,
+            sameAs: paper.links.map((link) => link.href),
+            author: { '@type': 'Person', name: site.name, url: site.url },
+          }),
+        }}
+      />
       <div className="pt-10 pb-12 sm:pt-14">
         <h1 className="max-w-4xl text-3xl/9 font-extrabold tracking-tight sm:text-[2.75rem]/[1.1]">
           {paper.title}
@@ -73,8 +93,20 @@ export default async function PaperPage({ params }: Props) {
         </p>
         <p className="mt-6 mb-7 max-w-3xl text-xl/8">{paper.finding}</p>
         <LinkRow links={withPdf(paper)} of={paper.short} />
+        {article && (
+          <p className="mt-6">
+            In plain words:{' '}
+            <Link
+              href={`/articles/${article.slug}/`}
+              className={linkStyle}
+            >
+              {article.title}
+            </Link>
+          </p>
+        )}
       </div>
 
+      {paper.slug === 'stop-means-stop' && <GateDiagram />}
       <PaperFigure slug={paper.slug} />
 
       <section className={section}>
@@ -84,6 +116,15 @@ export default async function PaperPage({ params }: Props) {
             <li key={point}>{point}</li>
           ))}
         </ul>
+      </section>
+
+      <section className={section}>
+        <h2 className={heading}>Abstract</h2>
+        <div className="max-w-3xl space-y-4">
+          {abstracts[paper.slug].map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </section>
 
       {paper.install && (

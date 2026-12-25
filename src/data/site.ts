@@ -19,7 +19,8 @@ export const profiles = [
 
 export const navigation = [
   { label: 'Research', href: '/research/' },
-  { label: 'Publications', href: '/publications/' },
+  { label: 'Papers', href: '/publications/' },
   { label: 'Software', href: '/software/' },
+  { label: 'Articles', href: '/articles/' },
   { label: 'CV', href: '/cv/' },
 ]

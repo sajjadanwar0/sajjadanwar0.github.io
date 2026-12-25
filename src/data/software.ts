@@ -26,9 +26,9 @@ export const software: Software[] = [
   },
   {
     name: 'remit-contract',
-    what: 'A resume sequencer and effect ledger for agent checkpoints.',
+    what: 'Decides what may run again when a paused agent resumes.',
     detail:
-      'Rust core with PyO3 bindings and a LangGraph checkpointer shim that makes no decisions of its own. The repository holds the 47-probe conformance suite, the TLA+ models and the Verus proof targets.',
+      'A resume sequencer and effect ledger. Rust core with PyO3 bindings and a LangGraph checkpointer shim that makes no decisions of its own. The repository holds the 47-probe conformance suite, the TLA+ models and the Verus proof targets.',
     install: 'pip install remit-contract',
     paper: 'resume-means-resume',
     links: [

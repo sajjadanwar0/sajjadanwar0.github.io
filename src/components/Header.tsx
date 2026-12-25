@@ -21,7 +21,7 @@ export function Header() {
           {site.name}
         </Link>
         <nav aria-label="Main">
-          <ul role="list" className="flex gap-x-6 text-base font-semibold sm:gap-x-8">
+          <ul role="list" className="flex gap-x-3.5 text-base font-semibold sm:gap-x-8">
             {navigation.map((item) => {
               const current = pathname.startsWith(item.href.slice(0, -1))
               return (

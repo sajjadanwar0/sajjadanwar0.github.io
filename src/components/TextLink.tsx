@@ -1,12 +1,13 @@
 import clsx from 'clsx'
 
+/** For next/link, which TextLink does not wrap. */
+export const linkStyle =
+  'font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-4 hover:decoration-navy'
+
 export function TextLink({ className, ...props }: React.ComponentPropsWithoutRef<'a'>) {
   return (
     <a
-      className={clsx(
-        'font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-4 hover:decoration-navy',
-        className,
-      )}
+      className={clsx(linkStyle, className)}
       {...props}
     />
   )

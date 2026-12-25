@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { CodeFile } from '@/components/CodeFile'
+import { CodeOutput } from '@/components/CodeOutput'
 import { CopyText } from '@/components/CopyText'
 import { PageTitle } from '@/components/PageTitle'
 import { LinkRow } from '@/components/TextLink'
@@ -45,24 +47,9 @@ export default function SoftwarePage() {
                     an email. This short script runs both ways. It takes a few seconds and needs no API
                     key. With {soundgateExample.versions} it prints:
                   </p>
-                  <pre
-                    tabIndex={0}
-                    aria-label="example output"
-                    className="overflow-x-auto bg-panel p-4 font-mono text-sm/6 text-white"
-                  >
-                    {soundgateExample.output}
-                  </pre>
+                  <CodeOutput text={soundgateExample.output} />
                   <CopyText text={soundgateExample.install} name="install command for the example" />
-                  <details>
-                    <summary className="cursor-pointer font-semibold">
-                      Show the code, 50 lines
-                    </summary>
-                    <p className="my-4">
-                      Save it as <code className="font-mono text-base">try_soundgate.py</code> and run it
-                      with Python.
-                    </p>
-                    <CopyText text={soundgateExample.code} name="example code" />
-                  </details>
+                  <CodeFile code={soundgateExample.code} file="try_soundgate.py" />
                 </div>
               )}
               {paper && (

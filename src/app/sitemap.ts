@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { articles } from '@/data/articles'
 import { papers } from '@/data/papers'
 import { navigation, site } from '@/data/site'
 
@@ -10,5 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     ...navigation.map((item) => item.href),
     ...papers.map((paper) => `/publications/${paper.slug}/`),
+    ...articles.map((article) => `/articles/${article.slug}/`),
   ].map((path) => ({ url: `${site.url}${path}` }))
 }

@@ -7,7 +7,7 @@ import { countsAsOf, papers } from '@/data/papers'
 import { site } from '@/data/site'
 
 export const metadata: Metadata = {
-  title: 'Publications',
+  title: 'Papers',
   description:
     'Papers by Sajjad Khan on agent runtimes: control, resume, concurrency and cost, with code, data and BibTeX.',
   alternates: { canonical: '/publications/' },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function Publications() {
   return (
     <>
-      <PageTitle title="Publications">
+      <PageTitle title="Papers">
         <p>
           I am the sole author of every paper here. Citation counts are from Google Scholar,{' '}
           {countsAsOf}.{' '}
