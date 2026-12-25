@@ -5,8 +5,9 @@ export const site = {
     'Sajjad Khan is an independent researcher in agentic AI. He builds and tests runtimes that keep AI agents reliable, in Rust, and backs them with proofs in TLA+ and Verus.',
   email: 'sajjadanwar200@gmail.com',
   photo: '/sajjad-khan.jpg',
-  /** Shown on the home and CV pages. Set to '' once you have a position. */
-  seeking: 'I am looking for a PhD position in agentic AI, runtime systems and software reliability, backed by formal verification.',
+  /** Shown on the home, research and CV pages. Set both to '' once you have a position. */
+  headline: 'Looking for a PhD, starting in 2027',
+  seeking: 'I am looking for a PhD position, starting in 2027, in agentic AI, runtime systems and software reliability, backed by formal verification.',
   cv: '/Sajjad-CV.pdf',
   publicationsPdf: '/Sajjad-Publications.pdf',
 }

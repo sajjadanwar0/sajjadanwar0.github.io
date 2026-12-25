@@ -321,19 +321,19 @@ export const papers: Paper[] = [
     selfCitations: 0,
     citedBy: [
       {
-        authors: 'Shanghai Jiao Tong University',
+        authors: 'Lyu, Zhang, Wu, Wei and Chen (Shanghai Jiao Tong University)',
         title: 'CoAgent: Concurrency Control for Multi-Agent Systems',
         where: 'arXiv, June 2026',
         href: arxiv('2606.15376'),
       },
       {
-        authors: 'HKUST',
+        authors: 'Wang (HKUST)',
         title: 'TOKI: A Bitemporal Operator Algebra for Contradiction Resolution in LLM-Agent Persistent Memory',
         where: 'arXiv, June 2026',
         href: arxiv('2606.06240'),
       },
       {
-        authors: 'Purdue University and University of Maryland',
+        authors: 'Peng and Wu (Purdue University, University of Maryland)',
         title: 'Stateful Governance for Concurrent Agentic Systems',
         where: 'arXiv, August 2026',
         href: arxiv('2608.02764'),
@@ -363,7 +363,7 @@ export const papers: Paper[] = [
         href: arxiv('2609.15397'),
       },
       {
-        authors: '',
+        authors: 'Huang',
         title: 'ATM: CID-Brokered Pre-Write Admission for Multi-Agent Code Co-Synthesis',
         where: 'arXiv, July 2026',
         href: arxiv('2607.00041'),

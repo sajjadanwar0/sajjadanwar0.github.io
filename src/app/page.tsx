@@ -40,14 +40,20 @@ export default function Home() {
               />
             </div>
             <div className="max-w-xl space-y-4">
+              <div>
+                <p className="text-2xl/8 font-extrabold tracking-tight">{site.name}</p>
+                {site.headline && (
+                  <p className="mt-1 text-xl/7 font-bold text-go">{site.headline}</p>
+                )}
+              </div>
               <p>
-                I am Sajjad Khan, an independent researcher in agentic AI. I work on the runtimes that
-                agents run on, and on making them reliable. I measure whether approve, cancel and
-                resume really work, build the repairs in Rust, and prove models of them correct.
+                I am an independent researcher in agentic AI. I work on the runtimes that agents run
+                on, and on making them reliable. I measure whether approve, cancel and resume really
+                work, build the repairs in Rust, and prove models of them correct.
               </p>
-              {site.seeking && (
-                <p className="font-bold">
-                  {site.seeking} <TextLink href={`mailto:${site.email}`}>Email me</TextLink> or see{' '}
+              {site.headline && (
+                <p>
+                  <TextLink href={`mailto:${site.email}`}>Email me</TextLink> or see{' '}
                   <TextLink href="/research/">what I want to work on</TextLink>.
                 </p>
               )}
@@ -166,10 +172,6 @@ export default function Home() {
             <p>
               Before research I spent about eight years building backend systems, including two and a half
               years leading a team for a London company.
-            </p>
-            <p>
-              I follow agentic AI closely. I read the new papers, books and news, and I try out new agent
-              tools myself.
             </p>
           </div>
         </section>
