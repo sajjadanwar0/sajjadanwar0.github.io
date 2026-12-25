@@ -10,7 +10,7 @@ import { site } from '@/data/site'
 export const metadata: Metadata = {
   title: 'Research directions',
   description:
-    'Open problems Sajjad Khan wants to work on: verified control for AI agents, probabilistic guarantees, shared state, and evidence from real deployments.',
+    'Open problems Sajjad Khan wants to work on: reliability of deployed AI agents, runtimes for shared state, guarantees for non-deterministic agents, and proofs that reach the running code.',
   alternates: { canonical: '/research/' },
 }
 

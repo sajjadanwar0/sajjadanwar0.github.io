@@ -2,11 +2,11 @@ export const site = {
   url: 'https://sajjadanwar0.github.io',
   name: 'Sajjad Khan',
   description:
-    'Sajjad Khan is an independent researcher working on machine-checked guarantees for AI agents: approval, cancellation, resume and shared state, with proofs in TLA+ and Verus and working Rust code.',
+    'Sajjad Khan is an independent researcher in agentic AI. He builds and tests runtimes that keep AI agents reliable, in Rust, and backs them with proofs in TLA+ and Verus.',
   email: 'sajjadanwar200@gmail.com',
   photo: '/sajjad-khan.jpg',
   /** Shown on the home and CV pages. Set to '' once you have a position. */
-  seeking: 'I am looking for a PhD position in multi-agent AI systems and formal verification.',
+  seeking: 'I am looking for a PhD position in agentic AI, runtime systems and software reliability, backed by formal verification.',
   cv: '/Sajjad-CV.pdf',
   publicationsPdf: '/Sajjad-Publications.pdf',
 }

@@ -9,7 +9,7 @@ import { site } from '@/data/site'
 export const metadata: Metadata = {
   title: 'Publications',
   description:
-    'Papers by Sajjad Khan on verified control, resume and concurrency guarantees for AI agents, with code, data and BibTeX.',
+    'Papers by Sajjad Khan on agent runtimes: control, resume, concurrency and cost, with code, data and BibTeX.',
   alternates: { canonical: '/publications/' },
 }
 

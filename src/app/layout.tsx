@@ -12,7 +12,7 @@ import { profiles, site } from '@/data/site'
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Sajjad Khan, researcher in verified infrastructure for AI agents',
+    default: 'Sajjad Khan: agentic AI, runtime reliability, formal methods',
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -28,6 +28,7 @@ const person = {
   image: `${site.url}${site.photo}`,
   email: `mailto:${site.email}`,
   jobTitle: 'Independent Researcher',
+  knowsAbout: ['Agentic AI', 'Runtime systems', 'Software reliability', 'Formal verification'],
   sameAs: profiles.map((profile) => profile.href),
 }
 

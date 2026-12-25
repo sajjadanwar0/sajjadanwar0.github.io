@@ -55,18 +55,18 @@ export const education: Entry[] = [
 ]
 
 export const skills = [
-  { area: 'Formal methods', items: 'TLA+, TLAPS, TLC, Dafny, Verus, Loom' },
+  {
+    area: 'Agentic AI and ML',
+    items:
+      'LangGraph, CrewAI, AutoGen, LlamaIndex Workflows, OpenAI Agents SDK, Google ADK, retrieval-augmented generation, PyTorch, diffusion models',
+  },
   { area: 'Systems programming', items: 'Rust (tokio, PyO3, FFI), C and C++ at BSc level, Go' },
   {
     area: 'Distributed systems',
     items:
       'Optimistic concurrency control, Raft (openraft), leader-failover testing, network namespaces, cgroup eBPF, seccomp, Landlock',
   },
-  {
-    area: 'AI and ML',
-    items:
-      'LangGraph, CrewAI, AutoGen, LlamaIndex Workflows, OpenAI Agents SDK, Google ADK, retrieval-augmented generation, PyTorch, diffusion models',
-  },
+  { area: 'Formal methods', items: 'TLA+, TLAPS, TLC, Dafny, Verus, Loom' },
   { area: 'Databases', items: 'PostgreSQL, Redis, MariaDB, MongoDB' },
   { area: 'Tools', items: 'Python, Linux, Git, Docker, AWS, Azure, CI/CD' },
   { area: 'Languages', items: 'English (fluent), Urdu and Pashto (native)' },

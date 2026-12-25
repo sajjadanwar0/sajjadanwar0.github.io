@@ -37,9 +37,9 @@ export default function Home() {
             </div>
             <div className="max-w-xl space-y-4">
               <p>
-                I am Sajjad Khan, an independent researcher. I turn promises like approve, cancel and
-                resume into contracts a machine can check. Then I measure whether agent frameworks
-                keep them, and build the Rust code that does.
+                I am Sajjad Khan, an independent researcher in agentic AI. I work on the runtimes that
+                agents run on, and on making them reliable. I measure whether approve, cancel and
+                resume really work, build the repairs in Rust, and prove models of them correct.
               </p>
               {site.seeking && (
                 <p className="font-bold">
@@ -131,14 +131,14 @@ export default function Home() {
         </h2>
         <div className="max-w-2xl space-y-5">
           <p>
-            Most of my papers follow the same path. I state the guarantee, prove a model of it in
-            TLA+ or Verus, build it in Rust, and test it against real frameworks or databases. I also
-            report where the guarantee stops holding. Every artifact is public, so anyone can check a
-            result.
+            Most of my papers combine the same steps. I measure how real agent frameworks or databases
+            behave, build a working system in Rust, and test it under concurrency and failure. I then
+            back it with a proof of its model in TLA+ or Verus. I also report where the guarantee stops
+            holding. Every artifact is public, so anyone can check a result.
           </p>
           <p>
-            My interests are concurrency control, durable execution, human oversight of autonomous
-            agents, and runtime monitoring of systems built on language models.
+            My interests are agent runtimes, durable execution, reliability under crashes and
+            concurrency, human oversight and runtime monitoring. Formal methods support all of them.
           </p>
           <p>
             Before research I spent about eight years building backend systems, including two and a half
