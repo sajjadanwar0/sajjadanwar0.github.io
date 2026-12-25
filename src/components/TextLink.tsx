@@ -4,12 +4,21 @@ import clsx from 'clsx'
 export const linkStyle =
   'font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-4 hover:decoration-navy'
 
-export function TextLink({ className, ...props }: React.ComponentPropsWithoutRef<'a'>) {
+/** Other websites and PDFs open in a new tab, so the reader does not lose this site. */
+const leavesSite = (href = '') => /^https?:/.test(href) || href.endsWith('.pdf')
+
+export function TextLink({ className, children, rel, ...props }: React.ComponentPropsWithoutRef<'a'>) {
+  const newTab = leavesSite(props.href)
   return (
     <a
       className={clsx(linkStyle, className)}
+      target={newTab ? '_blank' : undefined}
+      rel={clsx(rel, newTab && 'noopener') || undefined}
       {...props}
-    />
+    >
+      {children}
+      {newTab && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
   )
 }
 
