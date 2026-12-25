@@ -179,7 +179,7 @@ export const papers: Paper[] = [
       'Resume Means Resume: A Machine-Checked Conformance Contract for Checkpoint, Interrupt, and Resume Semantics in Workflow Persistence Layers',
     status: 'review',
     statusText: 'Under review',
-    venue: 'Expert Systems with Applications (Elsevier), 2026',
+    venue: 'arXiv, 2026',
     date: '2026/08',
     arxiv: '2608.03836',
     finding:
@@ -300,7 +300,7 @@ export const papers: Paper[] = [
     title: 'S-Bus: Automatic Read-Set Reconstruction for Multi-Agent LLM State Coordination',
     status: 'review',
     statusText: 'Under review',
-    venue: 'ACM Transactions on Software Engineering and Methodology, 2026',
+    venue: 'arXiv, 2026',
     date: '2026/05',
     arxiv: '2605.17076',
     finding:
@@ -556,6 +556,6 @@ export const pdfPath = (paper: Paper) => `/papers/${paper.slug}.pdf`
 export const cardPath = (paper: Paper) => `/cards/${paper.slug}.png`
 
 export const withPdf = (paper: Paper): PaperLink[] => [
-  { label: paper.status === 'published' ? 'Preprint PDF' : 'Read PDF', href: pdfPath(paper) },
+  { label: paper.status === 'published' ? 'Author’s version (PDF)' : 'Read PDF', href: pdfPath(paper) },
   ...paper.links,
 ]
