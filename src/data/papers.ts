@@ -488,7 +488,7 @@ export const papers: Paper[] = [
       { label: 'arXiv', href: arxiv('2606.17182') },
       { label: 'Code', href: repo('mac-consistency') },
     ],
-    citations: 11,
+    citations: 12,
     selfCitations: 1,
     citedBy: [
       {
@@ -534,6 +534,13 @@ export const papers: Paper[] = [
         title: 'Towards Collaborative Intelligence',
         where: 'Survey, arXiv, December 2026',
         href: arxiv('2612.11426'),
+      },
+      {
+        authors: 'Al Mamun (University of Manchester)',
+        title:
+          'From Stop Requests to Safe Handoffs: Verifying the Action Boundary in Gwendolen Robot Teams',
+        where: 'Zenodo preprint, November 2026',
+        href: 'https://doi.org/10.5281/zenodo.24374367',
       },
     ],
     bibtex: `@misc{khan2026concurrency,
