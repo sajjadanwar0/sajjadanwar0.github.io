@@ -177,8 +177,8 @@ export const papers: Paper[] = [
     short: 'Resume Means Resume',
     title:
       'Resume Means Resume: A Machine-Checked Conformance Contract for Checkpoint, Interrupt, and Resume Semantics in Workflow Persistence Layers',
-    status: 'review',
-    statusText: 'Under review',
+    status: 'preprint',
+    statusText: 'Preprint',
     venue: 'arXiv, 2026',
     date: '2026/08',
     arxiv: '2608.03836',
