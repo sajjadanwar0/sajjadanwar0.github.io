@@ -198,9 +198,17 @@ export const papers: Paper[] = [
       { label: 'Zenodo archive', href: 'https://doi.org/10.5281/zenodo.23755585' },
     ],
     install: 'pip install remit-contract',
-    citations: 13,
+    citations: 14,
     selfCitations: 0,
     citedBy: [
+      {
+        authors: 'Har, Amouri and Bütün (Sakarya University, Abu Dhabi Polytechnic)',
+        title:
+          'Delivery Guarantees as a System Property: A Crash-Conformance Study of Transactional Outbox and Inbox Libraries for Microservices',
+        where: 'Future Internet, vol. 19, no. 1, article 13, 2027',
+        href: 'https://www.mdpi.com/1999-5903/19/1/13',
+        note: 'Adopts its separation of the external-effect ledger from framework state.',
+      },
       {
         authors: 'Zhou and Chandy (Caltech)',
         title: 'Testing Agent Updates Against Saved Checkpoints',
