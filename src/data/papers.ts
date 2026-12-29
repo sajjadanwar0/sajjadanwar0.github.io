@@ -409,7 +409,7 @@ export const papers: Paper[] = [
       { label: 'Code', href: repo('token-budgets') },
       { label: 'Dataset', href: 'https://huggingface.co/datasets/sajjadanwar0/token-budgets-catalog' },
     ],
-    citations: 10,
+    citations: 11,
     selfCitations: 0,
     citedBy: [
       {
@@ -429,6 +429,13 @@ export const papers: Paper[] = [
         where: 'arXiv, November 2026',
         href: arxiv('2611.39149'),
         note: 'Cites it for agents that together exceed a token budget.',
+      },
+      {
+        authors: 'Zhang et al. (Chinese Academy of Sciences, Beihang, BUPT)',
+        title: 'Persistent Billable State: Denial-of-Wallet Attacks and Defenses in Tool-Calling LLM Agents',
+        where: 'arXiv, September 2026, revised December 2026',
+        href: arxiv('2609.28585'),
+        note: 'Cites it for documenting budget overruns.',
       },
       {
         authors: 'Zhu and Wang (Accentrust, Georgia Tech, UIUC)',
