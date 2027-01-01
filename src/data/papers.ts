@@ -1,6 +1,6 @@
 /** Everything the site says about the papers. Counts come from Google Scholar on `countsAsOf`. */
 
-export const countsAsOf = 'December 2026'
+export const countsAsOf = 'January 2027'
 
 export type PaperLink = { label: string; href: string }
 
@@ -65,7 +65,7 @@ export const papers: Paper[] = [
       { label: 'PyPI', href: 'https://pypi.org/project/soundgate/' },
     ],
     install: 'pip install soundgate',
-    citations: 14,
+    citations: 16,
     selfCitations: 1,
     citedBy: [
       {
@@ -95,10 +95,36 @@ export const papers: Paper[] = [
       {
         authors: 'Bora (Georgia Tech)',
         title: 'A Restart Is Not Permission: When an Agent Gate Forgets “No”',
-        where: 'Apart Research incident-response sprint report, September 2026',
+        where: 'Apart Research incident-response sprint report, September 2026 (not currently on Google Scholar)',
         href: 'https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3a2f7a366143ba50-f54638af-31fd-40ff-9022-1a3d9350b49f-incident-sprint-report.pdf',
         note: 'Stress-tests the gate’s write-ahead-log recovery and proposes a recovery barrier. The fix shipped in soundgate 0.1.4 with Bora’s test added and credited.',
         featured: { group: 'Georgia Tech' },
+      },
+      {
+        authors: 'Ayaou (INSA Strasbourg)',
+        title: 'Repeated and Misapplied Human Approvals of Tool Calls: A Study of Twelve LLM Agent Frameworks',
+        where: 'arXiv, December 2026',
+        href: arxiv('2612.44732'),
+        note: 'Cites it among gates that let an authorization be used, or an action run, only once.',
+      },
+      {
+        authors: 'Ejaz (North American University)',
+        title: 'Revoking Delegated Access in AI Agents: A Structured Survey of Mechanisms, Assumptions, and Reported Evidence',
+        where: 'SSRN, December 2026',
+        href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7805462',
+      },
+      {
+        authors: 'Ahmad',
+        title: 'At Least 99% AI Sovereignty: First Look—Should AI Be in Control of at Least 99% of the Work?',
+        where: 'Preprints.org, December 2026',
+        href: 'https://doi.org/10.20944/preprints202612.0410.v1',
+      },
+      {
+        authors: 'Zhan, Forough, Zhang, Li, Ma and Haddadi (Imperial College London, University of Oxford)',
+        title: 'Airlock: Bounding the Multi-Agent Blast Radius via Selective Online Containment',
+        where: 'arXiv, November 2026 (not yet on Google Scholar)',
+        href: arxiv('2611.06727'),
+        note: 'Cites SoundGate among framework controls, for fencing in-flight side effects on cancellation.',
       },
       {
         authors: 'Xu, Liu, Liu and Lu (Carnegie Mellon, San Francisco State)',
@@ -198,7 +224,7 @@ export const papers: Paper[] = [
       { label: 'Zenodo archive', href: 'https://doi.org/10.5281/zenodo.23755585' },
     ],
     install: 'pip install remit-contract',
-    citations: 14,
+    citations: 15,
     selfCitations: 0,
     citedBy: [
       {
@@ -245,6 +271,13 @@ export const papers: Paper[] = [
         title: 'Stop, Edit, and Resume without Replay',
         where: 'Self-hosted preprint',
         note: 'Its runtime meets the prefix-continuation and consume-once properties.',
+      },
+      {
+        authors: 'Ayaou (INSA Strasbourg)',
+        title: 'Repeated and Misapplied Human Approvals of Tool Calls: A Study of Twelve LLM Agent Frameworks',
+        where: 'arXiv, December 2026',
+        href: arxiv('2612.44732'),
+        note: 'Describes the five-framework tests and the LangGraph repair, and calls the shared-store claim close to its own record of approved calls.',
       },
       {
         authors: 'Xu, Liu, Liu and Lu (Carnegie Mellon, San Francisco State)',
