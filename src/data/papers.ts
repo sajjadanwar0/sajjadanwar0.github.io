@@ -65,7 +65,7 @@ export const papers: Paper[] = [
       { label: 'PyPI', href: 'https://pypi.org/project/soundgate/' },
     ],
     install: 'pip install soundgate',
-    citations: 16,
+    citations: 17,
     selfCitations: 1,
     citedBy: [
       {
@@ -118,6 +118,13 @@ export const papers: Paper[] = [
         title: 'At Least 99% AI Sovereignty: First Look—Should AI Be in Control of at Least 99% of the Work?',
         where: 'Preprints.org, December 2026',
         href: 'https://doi.org/10.20944/preprints202612.0410.v1',
+      },
+      {
+        authors: 'Xie, Xie, Ran, Yang and Xie (Harbin Institute of Technology, Fudan, Renmin, Peking University)',
+        title: 'Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls',
+        where: 'arXiv, December 2026',
+        href: arxiv('2612.46686'),
+        note: 'Cites it for its tests of execution controls across six open frameworks, and studies resumed history in production coding agents.',
       },
       {
         authors: 'Zhan, Forough, Zhang, Li, Ma and Haddadi (Imperial College London, University of Oxford)',
@@ -358,7 +365,7 @@ export const papers: Paper[] = [
       { label: 'Code', href: repo('sbus') },
       { label: 'Dataset', href: 'https://huggingface.co/datasets/sajjadanwar0/sbus-benchmarks' },
     ],
-    citations: 8,
+    citations: 9,
     selfCitations: 0,
     citedBy: [
       {
@@ -366,6 +373,12 @@ export const papers: Paper[] = [
         title: 'CoAgent: Concurrency Control for Multi-Agent Systems',
         where: 'arXiv, June 2026',
         href: arxiv('2606.15376'),
+      },
+      {
+        authors: 'Lyu, Zhang, Wu, Wei and Chen (Shanghai Jiao Tong University)',
+        title: 'Notified Serializability: A Consistency Model for Concurrent LLM Agents',
+        where: 'SCCP 2026, co-located with VLDB',
+        href: 'https://sccp-workshop.github.io/sccp26/papers/sccp26-notified-serializability.pdf',
       },
       {
         authors: 'Wang (HKUST)',
